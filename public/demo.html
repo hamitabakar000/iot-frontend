@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sentinelle · Contrôle d’accès facial</title>
+<link rel="stylesheet" href="demo.css">
+<body>
+<aside>
+  <strong><i data-icon="shield"></i> Sentinelle</strong>
+  <small>SUPERVISION</small>
+  <nav>
+    <a href="#accueil"><i data-icon="grid"></i>Tableau de bord</a>
+    <a href="#utilisateurs"><i data-icon="users"></i>Utilisateurs</a>
+    <a href="#historique"><i data-icon="clock"></i>Historique des accès</a>
+  </nav>
+  <footer><b>AD</b><div>Administrateur<br><span>Session de démo</span></div></footer>
+</aside>
+<main>
+  <header><div><h1></h1><span id="date"></span></div>
+    <button id="add"><i data-icon="plus"></i>Ajouter un utilisateur</button>
+  </header>
+  <div id="overview">
+    <div id="metrics"></div>
+    <div class="columns">
+      <section>
+        <h2>Activité des accès</h2>
+        <div class="legend">7 derniers jours <em></em>Autorisés <em></em>Refusés</div>
+        <div id="chart"></div>
+      </section>
+      <section class="door">
+        <div class="tag">SIMULATION</div>
+        <h2>Entrée principale</h2>
+        <p id="lock" role="status">Porte verrouillée</p>
+        <svg viewBox="0 0 180 185" aria-hidden="true">
+          <defs><pattern id="mesh" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".8" fill="#96e9dc" opacity=".35"/></pattern></defs>
+          <rect width="180" height="185" fill="url(#mesh)"/>
+          <g stroke="#83dbcf" stroke-linejoin="round">
+            <path fill="#102739" d="M4 148 87 115 177 142 94 178Z"/>
+            <path fill="#295366" d="M40 146V29L112 6 126 11V129L54 153Z"/>
+            <path fill="#102838" d="M54 153V35L126 11V129Z"/>
+            <path fill="#091a29" d="M62 150V41L118 22V132Z"/>
+            <g id="panel"><path fill="#214959" d="M62 150V41L118 22V132Z"/>
+            <path stroke-width="4" stroke-linecap="round" d="M109 84 98 88"/></g>
+            <path fill="#345c70" d="M40 29 54 35 126 11 112 6Z"/>
+            <rect x="133" y="62" width="24" height="33" rx="5" fill="#102739"/>
+            <circle cx="145" cy="73" r="5" fill="#51e0bd"/><path d="M139 86h12"/>
+          </g>
+        </svg>
+        <button id="simulate"><i data-icon="scan"></i>Simuler un passage</button>
+      </section>
+    </div>
+  </div>
+  <section class="list">
+    <header><h2 id="caption"></h2><a id="more" href="#historique">Tout voir →</a></header>
+    <div id="filters">
+      <input id="search" placeholder="Rechercher un nom…" aria-label="Rechercher un nom">
+      <select id="filter" aria-label="Décision"><option value="">Tous les statuts</option><option>Autorisé</option><option>Refusé</option><option>Révoqué</option><option>En attente</option></select>
+    </div>
+    <div class="scroll"><table><thead></thead><tbody></tbody></table></div>
+  </section>
+  <p class="note">Démonstration locale · Données fictives · Caméra et Arduino non connectés</p>
+</main>
+<dialog><form>
+  <h2></h2>
+  <label id="identity">Nom complet<input id="person" maxlength="60" autocomplete="off"></label>
+  <label id="choice">Visage simulé<select id="face"></select></label>
+  <p id="message"></p>
+  <div class="actions"><button type="button" id="cancel">Annuler</button><button id="confirm">Confirmer</button></div>
+</form></dialog>
+<script src="demo.js"></script>
+</body></html>
